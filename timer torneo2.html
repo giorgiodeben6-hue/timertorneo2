@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Timer personalizzabile</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    #time { font-size: 48px; margin: 20px; }
+    button { font-size: 20px; margin: 5px; padding: 10px 20px; }
+    input { font-size: 20px; width: 100px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Timer in secondi</h1>
+  <input type="number" id="inputSeconds" placeholder="Secondi" min="1">
+  <button onclick="setTime()">Imposta</button>
+  <div id="time">0</div>
+  <button onclick="startTimer()">Start</button>
+  <button onclick="pauseTimer()">Pausa</button>
+  <button onclick="resetTimer()">Reset</button>
+
+  <script>
+    let time = 0;
+    let timer;
+    let running = false;
+    let initialTime = 0;
+
+    function updateDisplay() {
+      document.getElementById("time").textContent = time;
+    }
+
+    function setTime() {
+      let val = parseInt(document.getElementById("inputSeconds").value);
+      if (!isNaN(val) && val > 0) {
+        time = val;
+        initialTime = val;
+        updateDisplay();
+      } else {
+        alert("Inserisci un numero valido di secondi!");
+      }
+    }
+
+    function startTimer() {
+      if (!running && time > 0) {
+        running = true;
+        timer = setInterval(() => {
+          if (time > 0) {
+            time--;
+            updateDisplay();
+          } else {
+            clearInterval(timer);
+            running = false;
+            alert("Tempo scaduto!");
+          }
+        }, 1000);
+      }
+    }
+
+    function pauseTimer() {
+      clearInterval(timer);
+      running = false;
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      running = false;
+      time = initialTime;
+      updateDisplay();
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>
