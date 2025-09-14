@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Timer in secondi</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+#time { font-size: 48px; margin: 20px; }
+button { font-size: 20px; margin: 5px; padding: 10px 20px; cursor: pointer; }
+input { font-size: 20px; width: 120px; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Timer in secondi</h1>
+<input type="number" id="inputSeconds" placeholder="Secondi" min="1">
+<button id="setBtn">Imposta</button>
+<div id="time">0</div>
+<button id="startBtn">Start</button>
+<button id="pauseBtn">Pausa</button>
+<button id="resetBtn">Reset</button>
+
+<script>
+let time = 0, initialTime = 0, timer = null, running = false;
+const display = document.getElementById('time');
+const input = document.getElementById('inputSeconds');
+document.getElementById('setBtn').onclick = function() {
+  let val = parseInt(input.value);
+  if(!isNaN(val) && val>0){ time=initialTime=val; display.textContent=time; }
+  else alert("Inserisci un numero valido di secondi!");
+}
+document.getElementById('startBtn').onclick = function() {
+  if(!running && time>0){ running=true; timer=setInterval(()=>{
+    if(time>0){ time--; display.textContent=time; }
+    else{ clearInterval(timer); running=false; alert("Tempo scaduto!"); }
+  },1000);}
+}
+document.getElementById('pauseBtn').onclick = function() {
+  if(timer){ clearInterval(timer); timer=null; } running=false;
+}
+document.getElementById('resetBtn').onclick = function() {
+  if(timer){ clearInterval(timer); timer=null; } running=false;
+  time=initialTime; display.textContent=time;
+}
+</script>
+</body>
+</html>
